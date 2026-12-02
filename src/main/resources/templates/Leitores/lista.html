@@ -1,11 +1,19 @@
+<a th:href="@{/leitores/novo}">Cadastrar leitor</a>
 
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leitores | BiblioTec</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
 
 <head th:replace="~{fragments/layout :: cabeca('Leitores')}"></head>
 
 <body>
 
+<h1>Leitores cadastrados</h1>
 <nav th:replace="~{fragments/layout :: menu('leitores')}"></nav>
 
 <h1>📚 Leitores cadastrados</h1>
@@ -22,6 +30,8 @@
     Mensagem
 </p>
 
+<p>
+    <a th:href="@{/}">Voltar ao início</a>
 <p class="vazio" th:if="${#lists.isEmpty(leitores)}">
     Nenhum leitor cadastrado.
 </p>
@@ -31,6 +41,10 @@
 
     <thead>
     <tr>
+        <th>Nome</th>
+        <th>Matrícula</th>
+        <th>E-mail</th>
+        <th>Tipo</th>
         <th>NOME</th>
         <th>MATRÍCULA</th>
         <th>E-MAIL</th>
@@ -40,6 +54,10 @@
 
     <tbody>
     <tr th:each="leitor : ${leitores}">
+        <td th:text="${leitor.nome}"></td>
+        <td th:text="${leitor.matricula}"></td>
+        <td th:text="${leitor.email}"></td>
+        <td th:text="${leitor.tipo}"></td>
         <td th:text="${leitor.nome}">Nome</td>
 
         <td th:text="${leitor.matricula}">Matrícula</td>
@@ -50,6 +68,10 @@
     </tr>
     </tbody>
 </table>
+
+<p th:if="${#lists.isEmpty(leitores)}">
+    Nenhum leitor cadastrado.
+</p>
 
 </body>
 </html>

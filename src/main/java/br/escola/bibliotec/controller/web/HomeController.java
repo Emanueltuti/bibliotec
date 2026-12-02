@@ -1,4 +1,3 @@
-
 package br.escola.bibliotec.controller.web;
 
 import org.springframework.stereotype.Controller;

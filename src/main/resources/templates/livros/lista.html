@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
@@ -7,96 +8,102 @@
 
 <nav th:replace="~{fragments/layout :: menu('livros')}"></nav>
 
-<h1>📚 Livros da biblioteca</h1>
+<main class="container">
 
-<p class="barra">
-    <a class="botao" th:href="@{/livros/novo}">Novo livro</a>
+    <h1>📚 Livros da biblioteca</h1>
 
-    <a class="botao botao-secundario" th:href="@{/categorias}">
-        Categorias
-    </a>
-</p>
+    <p class="barra">
+        <a class="botao" th:href="@{/livros/novo}">Novo livro</a>
 
-<p class="mensagem"
-   th:if="${mensagem}"
-   th:text="${mensagem}">
-    Mensagem
-</p>
+        <a class="botao botao-secundario" th:href="@{/categorias}">
+            Categorias
+        </a>
+    </p>
 
-<form class="busca" method="get" th:action="@{/livros}">
+    <p class="mensagem"
+       th:if="${mensagem != null}"
+       th:text="${mensagem}">
+        Mensagem
+    </p>
 
-    <input type="text"
-           name="titulo"
-           placeholder="Buscar por título..."
-           th:value="${titulo}">
+    <form class="busca" method="get" th:action="@{/livros}">
 
-    <button type="submit" class="botao">Buscar</button>
+        <input type="text"
+               name="titulo"
+               placeholder="Buscar por título..."
+               th:value="${titulo}">
 
-    <a class="botao botao-secundario"
-       th:href="@{/livros}">
-        Limpar
-    </a>
+        <button type="submit" class="botao">Buscar</button>
 
-</form>
+        <a class="botao botao-secundario" th:href="@{/livros}">
+            Limpar
+        </a>
 
-<p class="vazio" th:if="${#lists.isEmpty(livros)}">
-    Nenhum livro encontrado.
-</p>
+    </form>
 
-<table>
-    <caption>Livros cadastrados no BiblioTec</caption>
+    <p class="vazio" th:if="${#lists.isEmpty(livros)}">
+        Nenhum livro encontrado.
+    </p>
 
-    <thead>
-    <tr>
-        <th>ID</th>
-        <th>TÍTULO</th>
-        <th>AUTOR</th>
-        <th>ISBN</th>
-        <th>CATEGORIA</th>
-        <th>DISPONÍVEIS</th>
-        <th>AÇÕES</th>
-    </tr>
-    </thead>
+    <table th:unless="${#lists.isEmpty(livros)}">
 
-    <tbody>
-    <tr th:each="livro : ${livros}">
+        <caption>Livros cadastrados no BiblioTec</caption>
 
-        <td th:text="${livro.id}">1</td>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>TÍTULO</th>
+            <th>AUTOR</th>
+            <th>ISBN</th>
+            <th>CATEGORIA</th>
+            <th>DISPONÍVEIS</th>
+            <th>AÇÕES</th>
+        </tr>
+        </thead>
 
-        <td th:text="${livro.titulo}">Título</td>
+        <tbody>
 
-        <td th:text="${livro.autor}">Autor</td>
+        <tr th:each="livro : ${livros}">
 
-        <td th:text="${livro.isbn}">ISBN</td>
+            <td th:text="${livro.id}">1</td>
+            <td th:text="${livro.titulo}">Título</td>
+            <td th:text="${livro.autor}">Autor</td>
+            <td th:text="${livro.isbn}">ISBN</td>
 
-        <td th:text="${livro.categoria.nome}">Categoria</td>
+            <td th:text="${livro.categoria != null ? livro.categoria.nome : 'Sem categoria'}">
+                Categoria
+            </td>
 
-        <td th:text="|${livro.quantidadeDisponivel} de ${livro.quantidadeTotal}|">
-            3 de 3
-        </td>
+            <td th:text="|${livro.quantidadeDisponivel} de ${livro.quantidadeTotal}|">
+                3 de 3
+            </td>
 
-        <td>
-            <a class="botao"
-               th:href="@{/livros/{id}/editar(id=${livro.id})}">
-                Editar
-            </a>
+            <td>
 
-            <form th:action="@{/livros/{id}/excluir(id=${livro.id})}"
-                  method="post"
-                  style="display:inline"
-                  onsubmit="return confirm('Deseja excluir este livro?')">
+                <a class="botao"
+                   th:href="@{/livros/{id}/editar(id=${livro.id})}">
+                    Editar
+                </a>
 
-                <button class="botao botao-secundario"
-                        type="submit">
-                    Excluir
-                </button>
+                <form th:action="@{/livros/{id}/excluir(id=${livro.id})}"
+                      method="post"
+                      style="display:inline"
+                      onsubmit="return confirm('Deseja excluir este livro?')">
 
-            </form>
-        </td>
+                    <button class="botao botao-secundario" type="submit">
+                        Excluir
+                    </button>
 
-    </tr>
-    </tbody>
-</table>
+                </form>
+
+            </td>
+
+        </tr>
+
+        </tbody>
+    </table>
+
+</main>
 
 </body>
 </html>

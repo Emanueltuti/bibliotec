@@ -50,15 +50,23 @@ public class LivroService {
             livro.setQuantidadeDisponivel(livro.getQuantidadeTotal());
         } else {
             long ativos = emprestimoRepository
-                    .countByLivroIdAndStatus(livro.getId(), StatusEmprestimo.ATIVO);
+                    .countByLivroIdAndStatus(
+                            livro.getId(),
+                            StatusEmprestimo.ATIVO
+                    );
 
             if (livro.getQuantidadeTotal() < ativos) {
                 throw new RegraNegocioException(
-                        "O total não pode ser menor que os " + ativos
-                                + " exemplares emprestados");
+                        "O total não pode ser menor que os "
+                                + ativos + " exemplares emprestados"
+                );
             }
-            livro.setQuantidadeDisponivel((int) (livro.getQuantidadeTotal() - ativos));
+
+            livro.setQuantidadeDisponivel(
+                    (int) (livro.getQuantidadeTotal() - ativos)
+            );
         }
+
         livroRepository.save(livro);
     }
 
@@ -76,7 +84,8 @@ public class LivroService {
     }
 
     public boolean isbnJaExiste(Livro livro) {
-        Optional<Livro> encontrado = livroRepository.findByIsbn(livro.getIsbn());
+        Optional<Livro> encontrado =
+                livroRepository.findByIsbn(livro.getIsbn());
 
         return encontrado.isPresent()
                 && !encontrado.get().getId().equals(livro.getId());

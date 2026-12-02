@@ -1,4 +1,3 @@
-
 package br.escola.bibliotec.controller.web;
 
 import br.escola.bibliotec.model.Categoria;
@@ -28,8 +27,7 @@ public class LivroController {
     }
 
     @GetMapping
-    public String listar(@RequestParam(required = false) String titulo,
-                         Model model) {
+    public String listar(@RequestParam(required = false) String titulo, Model model) {
         model.addAttribute("livros", livroService.buscar(titulo));
         model.addAttribute("titulo", titulo);
         return "livros/lista";
@@ -78,6 +76,7 @@ public class LivroController {
                     ex.getMessage());
             return formulario(model);
         }
+        redirectAttributes.addFlashAttribute("mensagem","mensagem");
         redirectAttributes.addFlashAttribute(
                 "mensagem",
                 "Livro salvo com sucesso!"
